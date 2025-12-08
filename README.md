@@ -41,7 +41,7 @@ The optimizer is capable of minimizing/maximizing continuous objective functions
 Clone the repository and install dependencies:
 
 ```bash
-git clone https://github.com/<your-username>/softpy-pso.git
+git clone https://github.com/AndreaDePaola/Sworm-Particle-Optimization.git
 cd softpy-pso
 pip install -r requirements.txt
 ```
