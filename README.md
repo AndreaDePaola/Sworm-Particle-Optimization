@@ -79,10 +79,10 @@ best = optimizer.fit(n_iters=100)
 
 ## Tuning Tips
 
-* pop_size: Typically 20–50. Larger populations explore better but are slower.
-* n_neighbors: 3–5 for local structures (prevents premature convergence); larger values behave like a global topology.
-* inertia: 0.7 is a standard starting point. Higher values = exploration, Lower values = exploitation.
-* Weights (wl/wn/wg): Must sum to 1.0. Balance these to favor personal history (wl) vs swarm knowledge (wg).
+* `pop_size`: Typically 20–50. Larger populations explore better but are slower.
+* `n_neighbors`: 3–5 for local structures (prevents premature convergence); larger values behave like a global topology.
+* `inertia`: 0.7 is a standard starting point. Higher values = exploration, Lower values = exploitation.
+* `Weights (wl/wn/wg)`: Must sum to 1.0. Balance these to favor personal history (wl) vs swarm knowledge (wg).
 
 ---
 
