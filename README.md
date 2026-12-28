@@ -21,7 +21,7 @@ The optimizer is capable of maximizing continuous objective functions (to minimi
 ```text
 .
 ├── pso_project.py        # Main implementation (ParticleCandidate & PSO classes)
-├── Requirements.txt      # Python dependencies
+├── requirements.txt      # Python dependencies
 ├── README.md             # Project documentation
 └── .gitignore            # Excluded files and folders (cache, venv, artifacts)
 ```
@@ -43,7 +43,7 @@ Clone the repository and install dependencies:
 ```bash
 git clone https://github.com/AndreaDePaola/Sworm-Particle-Optimization.git
 cd Sworm-Particle-Optimization
-pip install -r Requirements.txt
+pip install -r requirements.txt
 ```
 
 ---
