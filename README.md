@@ -2,7 +2,7 @@
 
 This project provides a robust implementation of the Particle Swarm Optimization (PSO) algorithm, designed to be fully compatible with the `softpy` evolutionary computation library.
 
-The optimizer is capable of minimizing/maximizing continuous objective functions by maintaining a population of candidate solutions (particles) that move through the search space influenced by their own best known position, their neighborhood's best position, and the global swarm best.
+The optimizer is capable of maximizing continuous objective functions (to minimize a function, pass its negative, as in the included benchmarks) by maintaining a population of candidate solutions (particles) that move through the search space influenced by their own best known position, their neighborhood's best position, and the global swarm best.
 
 ---
 ## Key Features
@@ -21,7 +21,7 @@ The optimizer is capable of minimizing/maximizing continuous objective functions
 ```text
 .
 ├── pso_project.py        # Main implementation (ParticleCandidate & PSO classes)
-├── Requirements.txt      # Python dependencies
+├── requirements.txt      # Python dependencies
 ├── README.md             # Project documentation
 └── .gitignore            # Excluded files and folders (cache, venv, artifacts)
 ```
@@ -42,7 +42,7 @@ Clone the repository and install dependencies:
 
 ```bash
 git clone https://github.com/AndreaDePaola/Sworm-Particle-Optimization.git
-cd softpy-pso
+cd Sworm-Particle-Optimization
 pip install -r requirements.txt
 ```
 

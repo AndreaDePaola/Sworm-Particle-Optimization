@@ -13,7 +13,7 @@ class ParticleCandidate(FloatVectorCandidate):
                  candidate: np.ndarray, velocity: np.ndarray,
                  inertia: float = 0.7, wl: float = 0.4, wn: float = 0.3, wg: float = 0.3):
         
-        super().__init__(size, candidate, None, lower, upper)
+        super().__init__(size, candidate, None, lower=lower, upper=upper)
         
         self.size = size
         self.lower = lower.astype(float)
@@ -44,15 +44,16 @@ class ParticleCandidate(FloatVectorCandidate):
         """
         Updates position based on current velocity.
         """
+        # Clamping velocity to avoid explosion. This must happen before the position
+        # update, otherwise the unclamped velocity is the one actually applied.
+        v_max = 0.5 * np.abs(self.upper - self.lower)
+        self.velocity = np.clip(self.velocity, -v_max, v_max)
+
         self.candidate = self.candidate + self.velocity
         
         # Critical: np.clip returns a new array, so we must reassign it to self.candidate
         # to ensure the particle stays within bounds.
         self.candidate = np.clip(self.candidate, self.lower, self.upper)
-
-        # Clamping velocity to avoid explosion
-        v_max = 0.5 * np.abs(self.upper - self.lower)
-        self.velocity = np.clip(self.velocity, -v_max, v_max)
         
         # We return self to maintain compatibility with softpy interfaces if needed,
         # but the operation is done in-place for efficiency.
@@ -112,6 +113,11 @@ class ParticleSwarmOptimizer(MetaHeuristicsAlgorithm):
         
         if self.random_state is not None:
             np.random.seed(self.random_state)
+
+        # Reset the state, so that a second call to fit() does not reuse the old best
+        self.global_best = None
+        self.global_best_fitness = -np.inf
+        self.history = []
 
         # 1. Initialization
         self.population = [ParticleCandidate.generate(**self.kwargs) for _ in range(self.pop_size)]
